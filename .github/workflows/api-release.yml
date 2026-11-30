@@ -56,6 +56,7 @@ jobs:
           repository: Mintokei/mintokei
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
+          submodules: recursive
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -107,6 +108,7 @@ jobs:
           repository: Mintokei/mintokei
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
+          submodules: recursive
           path: src
 
       - name: Stage deploy helpers
