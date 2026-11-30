@@ -56,6 +56,7 @@ jobs:
           repository: Mintokei/mintokei
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
+          submodules: recursive
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -64,7 +65,7 @@ jobs:
       - name: Publish runner (self-contained, single file)
         shell: bash
         run: |
-          dotnet publish src/Mintokei.Runner/Mintokei.Runner.csproj \
+          dotnet publish external/mintokei-agent-runtime/src/Mintokei.Runner/Mintokei.Runner.csproj \
             -c Release \
             -r ${{ matrix.rid }} \
             --self-contained true \
@@ -107,6 +108,7 @@ jobs:
           repository: Mintokei/mintokei
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
+          submodules: recursive
           path: src
 
       - name: Stage helpers
